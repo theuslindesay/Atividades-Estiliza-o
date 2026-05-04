@@ -1,0 +1,114 @@
+import React from "react";
+import styled, { ThemeProvider } from "styled-components/native";
+
+const tema = {
+  cores: {
+    fundo: "#F0F4F8",
+    superficie: "#FFFFFF",
+    primaria: "#D9534F",
+    textoMain: "#2C3E50",
+    textoSuave: "#7F8C8D",
+  },
+  tipografia: {
+    h1: "28px",
+    h2: "22px",
+    corpo: "16px",
+    legenda: "12px",
+  },
+  espacamento: {
+    pequeno: "8px",
+    medio: "16px",
+    grande: "24px",
+  },
+};
+
+const H1 = styled.Text`
+  font-size: ${({ theme }) => theme.tipografia.h1};
+  font-weight: bold;
+  color: ${({ theme }) => theme.cores.textoMain};
+  margin-bottom: ${({ theme }) => theme.espacamento.pequeno};
+`;
+
+const H2 = styled.Text`
+  font-size: ${({ theme }) => theme.tipografia.h2};
+  font-weight: 600;
+  color: ${({ theme }) => theme.cores.textoMain};
+  margin-bottom: ${({ theme }) => theme.espacamento.pequeno};
+`;
+
+const Corpo = styled.Text`
+  font-size: ${({ theme }) => theme.tipografia.corpo};
+  color: ${({ theme }) => theme.cores.textoMain};
+  line-height: 24px;
+`;
+
+const Legenda = styled.Text`
+  font-size: ${({ theme }) => theme.tipografia.legenda};
+  color: ${({ theme }) => theme.cores.textoSuave};
+  margin-top: ${({ theme }) => theme.espacamento.pequeno};
+`;
+
+const Card = styled.View`
+  background-color: ${({ theme }) => theme.cores.superficie};
+  padding: ${({ $espacamento, theme }) =>
+    $espacamento || theme.espacamento.medio};
+  border-radius: 12px;
+  margin-bottom: ${({ theme }) => theme.espacamento.medio};
+  elevation: 3;
+  shadow-color: #000;
+  shadow-offset: 0px 2px;
+  shadow-opacity: 0.1;
+  shadow-radius: 4px;
+`;
+
+const BotaoContainer = styled.TouchableOpacity`
+  background-color: ${({ theme }) => theme.cores.primaria};
+  padding: ${({ theme }) => theme.espacamento.medio};
+  border-radius: 8px;
+  align-items: center;
+  margin-top: ${({ theme }) => theme.espacamento.medio};
+`;
+
+const BotaoTexto = styled.Text`
+  color: #ffffff;
+  font-size: ${({ theme }) => theme.tipografia.corpo};
+  font-weight: bold;
+`;
+
+const Botao = ({ titulo, onPress }) => (
+  <BotaoContainer onPress={onPress} activeOpacity={0.8}>
+    <BotaoTexto>{titulo}</BotaoTexto>
+  </BotaoContainer>
+);
+
+const Container = styled.SafeAreaView`
+  flex: 1;
+  background-color: ${({ theme }) => theme.cores.fundo};
+  padding: ${({ theme }) => theme.espacamento.grande};
+`;
+
+export default function App() {
+  return (
+    <ThemeProvider theme={tema}>
+      <Container>
+        <H1>World We View</H1>
+        <Corpo>Explore os álbuns.</Corpo>
+
+        <Card>
+          <H2>Nine Lashes</H2>
+          <Corpo>Anthem of the Lonely • The Intervention • Afterglow</Corpo>
+          <Legenda>Álbum lançado em 2012</Legenda>
+        </Card>
+
+        <Card $espacamento="32px">
+          <H2>Sua Faixa Favorita</H2>
+          <Corpo>
+            Adicione suas músicas preferidas e ouça quando quiser, online ou
+            offline.
+          </Corpo>
+          <Botao titulo="Ouvir Agora" onPress={() => alert("...")} />
+        </Card>
+      </Container>
+    </ThemeProvider>
+  );
+}

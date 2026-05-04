@@ -1,0 +1,75 @@
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  SafeAreaView,
+} from "react-native";
+
+const Celula = ({ index }) => {
+  const [pressionado, setPressionado] = useState(false);
+
+  return (
+    <TouchableOpacity
+      style={[
+        styles.celula,
+        { backgroundColor: pressionado ? "#0F9D58" : "#E0E0E0" },
+      ]}
+      onPress={() => setPressionado(!pressionado)}
+      activeOpacity={0.8}
+    >
+      <Text style={styles.celulaTexto}>{index + 1}</Text>
+    </TouchableOpacity>
+  );
+};
+
+export default function App() {
+  const celulasArray = Array.from({ length: 9 });
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <Text style={styles.titulo}>Tabela 3x3</Text>
+
+      <View style={styles.gridContainer}>
+        {celulasArray.map((_, index) => (
+          <Celula key={index} index={index} />
+        ))}
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#F5F7FA",
+  },
+  titulo: {
+    fontSize: 22,
+    fontWeight: "bold",
+    marginBottom: 30,
+    color: "#333",
+  },
+  gridContainer: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    width: "100%",
+    maxWidth: 360,
+  },
+  celula: {
+    width: "33.33%",
+    aspectRatio: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#fff",
+  },
+  celulaTexto: {
+    fontSize: 24,
+    fontWeight: "bold",
+    color: "#555",
+  },
+});

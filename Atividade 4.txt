@@ -1,0 +1,65 @@
+import React from "react";
+import {
+  View,
+  Text,
+  Pressable,
+  TouchableOpacity,
+  StyleSheet,
+} from "react-native";
+
+function PressableButton({ title, onPress }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.btn,
+        pressed && { opacity: 0.7, transform: [{ scale: 0.97 }] },
+      ]}
+    >
+      <Text style={styles.label}>{title}</Text>
+    </Pressable>
+  );
+}
+
+function TouchableButton({ title, onPress }) {
+  return (
+    <TouchableOpacity style={styles.btn} onPress={onPress} activeOpacity={0.7}>
+      <Text style={styles.label}>{title}</Text>
+    </TouchableOpacity>
+  );
+}
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <PressableButton
+        title="Pressione para visualizar seu Nome"
+        onPress={() => alert("Matheus")}
+      />
+      <TouchableButton
+        title="Toque para visualizar seu sobrenome"
+        onPress={() => alert("Lindesay")}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 16,
+  },
+  btn: {
+    backgroundColor: "#059669",
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    borderRadius: 8,
+  },
+  label: {
+    color: "#fff",
+    fontSize: 15,
+    fontWeight: "600",
+  },
+});

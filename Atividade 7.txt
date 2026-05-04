@@ -1,0 +1,81 @@
+import React, { createContext, useContext } from "react";
+import {
+  useColorScheme,
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+} from "react-native";
+
+const coresClaro = {
+  fundo: "#FFFFFF",
+  texto: "#333333",
+  destaque: "#4285F4",
+};
+
+const coresEscuro = {
+  fundo: "#121212",
+  texto: "#FFFFFF",
+  destaque: "#BB86FC",
+};
+
+const Tema = createContext();
+
+export const PTema = ({ children }) => {
+  const temaDispositivo = useColorScheme();
+  const tema = temaDispositivo === "dark" ? coresEscuro : coresClaro;
+
+  return <Tema.Provider value={tema}>{children}</Tema.Provider>;
+};
+
+export const useTema = () => useContext(Tema);
+
+const MinhaTela = () => {
+  const tema = useTema();
+  const temaAtual = useColorScheme() === "dark" ? "Escuro 🌙" : "Claro ☀️";
+
+  return (
+    <View style={[styles.centro, { backgroundColor: tema.fundo }]}>
+      <Text style={[styles.titulo, { color: tema.texto }]}>
+        Tema Atual: {temaAtual}
+      </Text>
+      <View style={[styles.caixa, { backgroundColor: tema.destaque }]} />
+      <Text style={[styles.dica, { color: tema.texto }]}>
+        ALtere o tema do seu navegador
+      </Text>
+    </View>
+  );
+};
+
+export default function App() {
+  return (
+    <PTema>
+      <SafeAreaView style={styles.tela}>
+        <MinhaTela />
+      </SafeAreaView>
+    </PTema>
+  );
+}
+
+const styles = StyleSheet.create({
+  tela: { flex: 1 },
+  centro: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  titulo: {
+    fontSize: 22,
+    fontWeight: "bold",
+    marginBottom: 20,
+  },
+  caixa: {
+    width: 150,
+    height: 150,
+    borderRadius: 20,
+  },
+  dica: {
+    marginTop: 16,
+    fontSize: 14,
+  },
+});

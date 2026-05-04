@@ -1,0 +1,115 @@
+import React, { useEffect, useRef, useState } from "react";
+import {
+  View,
+  Text,
+  Animated,
+  Easing,
+  StyleSheet,
+  SafeAreaView,
+  TouchableOpacity,
+} from "react-native";
+
+function BarraProgresso({ valor }) {
+  const animacao = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.timing(animacao, {
+      toValue: valor,
+      duration: 600,
+      easing: Easing.out(Easing.quad),
+      useNativeDriver: false,
+    }).start();
+  }, [valor]);
+
+  const largura = animacao.interpolate({
+    inputRange: [0, 100],
+    outputRange: ["0%", "100%"],
+  });
+
+  const cor = animacao.interpolate({
+    inputRange: [0, 50, 100],
+    outputRange: ["#22c55e", "#eab308", "#ef4444"],
+  });
+
+  return (
+    <View style={styles.trilha}>
+      <Animated.View
+        style={[styles.barra, { width: largura, backgroundColor: cor }]}
+      />
+    </View>
+  );
+}
+
+export default function App() {
+  const [valor, setValor] = useState(0);
+
+  return (
+    <SafeAreaView style={styles.tela}>
+      <Text style={styles.titulo}>Barra de Progresso</Text>
+      <Text style={styles.percentual}>{valor}%</Text>
+
+      <BarraProgresso valor={valor} />
+
+      <View style={styles.botoes}>
+        {[25, 50, 75, 100].map((v) => (
+          <TouchableOpacity
+            key={v}
+            style={styles.btn}
+            onPress={() => setValor(v)}
+          >
+            <Text style={styles.btnTexto}>{v}%</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  tela: {
+    flex: 1,
+    justifyContent: "center",
+    padding: 24,
+    backgroundColor: "#f9fafb",
+  },
+  titulo: {
+    fontSize: 22,
+    fontWeight: "bold",
+    color: "#111",
+    marginBottom: 8,
+    textAlign: "center",
+  },
+  percentual: {
+    fontSize: 16,
+    color: "#555",
+    textAlign: "center",
+    marginBottom: 16,
+  },
+  trilha: {
+    height: 20,
+    backgroundColor: "#e5e7eb",
+    borderRadius: 10,
+    overflow: "hidden",
+  },
+  barra: {
+    height: "100%",
+    borderRadius: 10,
+  },
+  botoes: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 32,
+    gap: 8,
+  },
+  btn: {
+    flex: 1,
+    backgroundColor: "#334155",
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: "center",
+  },
+  btnTexto: {
+    color: "#fff",
+    fontWeight: "bold",
+  },
+});

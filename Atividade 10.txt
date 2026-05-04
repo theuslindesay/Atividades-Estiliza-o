@@ -1,0 +1,199 @@
+import React, { useState, useMemo } from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+  FlatList,
+  Pressable,
+  TouchableOpacity,
+  useColorScheme,
+} from "react-native";
+
+const posts = Array.from({ length: 12 }, (_, i) => ({
+  id: String(i + 1),
+  numero: i + 1,
+}));
+
+const PostCelula = ({ item, cores }) => {
+  const [pressionado, setPressionado] = useState(false);
+
+  return (
+    <TouchableOpacity
+      style={[
+        styles.celula,
+        { backgroundColor: pressionado ? "#0F9D58" : cores.post },
+      ]}
+      onPress={() => setPressionado(!pressionado)}
+      activeOpacity={0.8}
+    >
+      <Text
+        style={[
+          styles.celulaTexto,
+          { color: pressionado ? "#fff" : cores.textoSuave },
+        ]}
+      >
+        {item.numero}
+      </Text>
+    </TouchableOpacity>
+  );
+};
+
+export default function App() {
+  const esquema = useColorScheme();
+  const escuro = esquema === "dark";
+  const [seguindo, setSeguindo] = useState(false);
+
+  const cores = useMemo(
+    () => ({
+      fundo: escuro ? "#121212" : "#F5F7FA",
+      card: escuro ? "#1E1E1E" : "#FFFFFF",
+      texto: escuro ? "#FFFFFF" : "#333",
+      textoSuave: escuro ? "#B0B0B0" : "#555",
+      primaria: "#0F9D58",
+      borda: escuro ? "#2C2C2C" : "#fff",
+      post: escuro ? "#2A2A2A" : "#E0E0E0",
+    }),
+    [escuro]
+  );
+
+  const sombraCard = {
+    backgroundColor: cores.card,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.12,
+    shadowRadius: 4,
+    elevation: 3,
+  };
+
+  const Cabecalho = () => (
+    <View>
+      <View style={[styles.headerCard, sombraCard]}>
+        <View style={styles.avatar}>
+          <Text style={styles.avatarTexto}>ML</Text>
+        </View>
+        <Text style={[styles.nome, { color: cores.texto }]}>
+          Matheus Lindesay
+        </Text>
+        <Text style={[styles.cargo, { color: cores.textoSuave }]}>
+          IFRJ Informática - 6/6 @vascodagama
+        </Text>
+
+        <Pressable
+          onPress={() => setSeguindo(!seguindo)}
+          style={({ pressed }) => [
+            styles.botao,
+            seguindo
+              ? {
+                  backgroundColor: "transparent",
+                  borderWidth: 1,
+                  borderColor: cores.primaria,
+                }
+              : { backgroundColor: cores.primaria },
+            pressed && { opacity: 0.8, transform: [{ scale: 0.97 }] },
+          ]}
+        >
+          <Text
+            style={[
+              styles.botaoTexto,
+              { color: seguindo ? cores.primaria : "#fff" },
+            ]}
+          >
+            {seguindo ? "Seguindo" : "Seguir"}
+          </Text>
+        </Pressable>
+      </View>
+
+      <View style={styles.statsRow}>
+        {[
+          ["0", "Posts"],
+          ["126", "Seguidores"],
+          ["220", "Seguindo"],
+        ].map(([num, label]) => (
+          <View key={label} style={[styles.statCard, sombraCard]}>
+            <Text style={[styles.statNumero, { color: cores.texto }]}>
+              {num}
+            </Text>
+            <Text style={[styles.statLabel, { color: cores.textoSuave }]}>
+              {label}
+            </Text>
+          </View>
+        ))}
+      </View>
+
+      <Text style={[styles.secaoTitulo, { color: cores.texto }]}>Posts</Text>
+    </View>
+  );
+
+  return (
+    <SafeAreaView style={[styles.container, { backgroundColor: cores.fundo }]}>
+      <FlatList
+        data={posts}
+        keyExtractor={(item) => item.id}
+        numColumns={3}
+        ListHeaderComponent={Cabecalho}
+        renderItem={({ item }) => <PostCelula item={item} cores={cores} />}
+        columnWrapperStyle={styles.linha}
+        contentContainerStyle={styles.lista}
+        showsVerticalScrollIndicator={false}
+      />
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1 },
+  lista: { padding: 16 },
+  headerCard: {
+    borderRadius: 16,
+    alignItems: "center",
+    padding: 20,
+    marginBottom: 16,
+  },
+  avatar: {
+    width: 88,
+    height: 88,
+    borderRadius: 44,
+    backgroundColor: "#0F9D58",
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: 12,
+  },
+  avatarTexto: { color: "#fff", fontSize: 28, fontWeight: "bold" },
+  nome: { fontSize: 22, fontWeight: "bold", marginBottom: 4 },
+  cargo: { fontSize: 14, marginBottom: 16 },
+  botao: {
+    minWidth: 140,
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    borderRadius: 10,
+    alignItems: "center",
+  },
+  botaoTexto: { fontSize: 15, fontWeight: "bold" },
+  statsRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 20,
+  },
+  statCard: {
+    flex: 1,
+    borderRadius: 14,
+    paddingVertical: 18,
+    alignItems: "center",
+    marginHorizontal: 4,
+  },
+  statNumero: { fontSize: 18, fontWeight: "bold", marginBottom: 4 },
+  statLabel: { fontSize: 13 },
+  secaoTitulo: { fontSize: 18, fontWeight: "bold", marginBottom: 12 },
+  linha: { justifyContent: "space-between", marginBottom: 8 },
+  celula: {
+    width: "31.5%",
+    aspectRatio: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#fff",
+    borderRadius: 8,
+  },
+  celulaTexto: { fontSize: 24, fontWeight: "bold" },
+});

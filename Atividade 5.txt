@@ -1,0 +1,71 @@
+import React from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+  Platform,
+  StatusBar,
+} from "react-native";
+
+const ehIOS = Platform.OS === "ios";
+
+export default function App() {
+  return (
+    <SafeAreaView style={styles.container}>
+      <StatusBar
+        barStyle={ehIOS ? "dark-content" : "light-content"}
+        backgroundColor={ehIOS ? undefined : "#0F9D58"}
+      />
+
+      <View style={styles.header}>
+        <Text style={styles.headerTexto}>Meu App</Text>
+      </View>
+
+      <View style={styles.conteudo}>
+        <Text style={styles.sistemaTexto}>
+          Plataforma: {ehIOS ? "iOS" : "Android"}
+        </Text>
+        <Text style={styles.descricao}>
+          O header muda de aparência dependendo do sistema utilizado.
+        </Text>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#F5F7FA",
+  },
+  header: {
+    height: 60,
+    justifyContent: "center",
+    paddingHorizontal: 20,
+    alignItems: ehIOS ? "center" : "flex-start",
+    backgroundColor: ehIOS ? "#fff" : "#0F9D58",
+    borderBottomWidth: ehIOS ? 1 : 0,
+    borderBottomColor: "#e5e7eb",
+    elevation: ehIOS ? 0 : 4,
+  },
+  headerTexto: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: ehIOS ? "#333" : "#fff",
+  },
+  conteudo: {
+    flex: 1,
+    padding: 20,
+    gap: 8,
+  },
+  sistemaTexto: {
+    fontSize: 16,
+    fontWeight: "bold",
+    color: "#0F9D58",
+  },
+  descricao: {
+    fontSize: 15,
+    color: "#555",
+  },
+});

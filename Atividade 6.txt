@@ -1,0 +1,73 @@
+import React from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+  useWindowDimensions,
+} from "react-native";
+
+const cartoes = [
+  { id: 1, titulo: "Card 1", cor: "#4285F4" },
+  { id: 2, titulo: "Card 2", cor: "#0F9D58" },
+  { id: 3, titulo: "Card 3", cor: "#F4B400" },
+  { id: 4, titulo: "Card 4", cor: "#DB4437" },
+];
+
+export default function App() {
+  const { width, height } = useWindowDimensions();
+  const paisagem = width > height;
+  const colunas = paisagem ? 2 : 1;
+  const larguraCard = (width - 48) / colunas;
+
+  return (
+    <SafeAreaView style={styles.tela}>
+      <Text style={styles.titulo}>{paisagem ? "2 colunas" : "1 coluna"}</Text>
+
+      <View style={styles.grade}>
+        {cartoes.map((item) => (
+          <View
+            key={item.id}
+            style={[
+              styles.card,
+              { width: larguraCard, backgroundColor: item.cor },
+            ]}
+          >
+            <Text style={styles.cardTexto}>{item.titulo}</Text>
+          </View>
+        ))}
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  tela: {
+    flex: 1,
+    backgroundColor: "#F5F7FA",
+  },
+  titulo: {
+    fontSize: 16,
+    fontWeight: "bold",
+    textAlign: "center",
+    padding: 16,
+    color: "#333",
+  },
+  grade: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    padding: 16,
+    gap: 16,
+  },
+  card: {
+    height: 120,
+    borderRadius: 12,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  cardTexto: {
+    color: "#fff",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+});
